@@ -4,9 +4,17 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/stormrisk/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Windstorm damage calculator – Norway</title>
-    <script type="module" crossorigin src="/stormrisk/assets/index-C6KxcBwu.js"></script>
-    <link rel="stylesheet" crossorigin href="/stormrisk/assets/index-Ct9_N3YS.css">
+    <meta name="description" content="StormRisk: windstorm damage in Norway. Damage calculator, climate projections and damage-informed storm warnings (Research Council of Norway project 300608)." />
+    <title>StormRisk</title>
+    <script>
+      // Apply the saved day/night choice before the first paint.
+      try {
+        var t = localStorage.getItem('stormrisk:theme')
+        if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t
+      } catch (e) {}
+    </script>
+    <script type="module" crossorigin src="/stormrisk/assets/index-DnQULjDY.js"></script>
+    <link rel="stylesheet" crossorigin href="/stormrisk/assets/index-Bf0wEDpt.css">
   </head>
   <body>
     <div id="root"></div>

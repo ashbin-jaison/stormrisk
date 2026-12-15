@@ -1,0 +1,9 @@
+# daily run
+numpy
+scipy
+pandas
+xarray
+netCDF4
+# only for --build-weights
+geopandas
+pyproj

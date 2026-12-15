@@ -55,7 +55,9 @@ CANDIDATES = [
     "{base}/meps25epsarchive/{y}/{m}/{d}/meps_2_5km_{y}{m}{d}T00Z.nc",
 ]
 MIN_HOURS = 18  # a lead day needs at least this many hourly steps
-RUN_HOUR = os.environ.get("STORMRISK_RUN_HOUR") or None  # e.g. "0": only accept the 00 UTC run; empty = any run
+RUN_HOUR = os.environ.get("STORMRISK_RUN_HOUR", "").strip() or None  # "0": only the 00 UTC run
+if RUN_HOUR == "any":
+    RUN_HOUR = None
 
 
 def log(*a):

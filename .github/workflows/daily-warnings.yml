@@ -44,7 +44,7 @@ jobs:
         env:
           STORMRISK_DATA: data          # the site keeps paper3.json in data/
           STORMRISK_LIVE: data/live     # published daily files
-          STORMRISK_RUN_HOUR: ${{ github.event.inputs.any_run == 'true' && '' || '0' }}  # the 00 UTC run, as in Paper III
+          STORMRISK_RUN_HOUR: ${{ github.event.inputs.any_run == 'true' && 'any' || '0' }}  # the 00 UTC run, as in Paper III
           STORMRISK_WORKERS: "4"        # parallel downloads; more draws "429 Too Many Requests" from thredds
         run: python pipeline/meps_daily.py ${{ github.event.inputs.date && format('--date {0}', github.event.inputs.date) || '' }}
       - name: Commit the new day

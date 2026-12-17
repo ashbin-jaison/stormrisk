@@ -6,11 +6,13 @@ name: Daily MEPS warnings
 
 on:
   schedule:
-    # Uses the 00 UTC run. Three attempts: the run may not be on thredds yet at the first, or thredds may be down.
-    # An attempt that finds the day already done, or no 00 UTC run yet, stops without changing anything.
-    - cron: "30 4 * * *"
-    - cron: "0 6 * * *"
-    - cron: "30 7 * * *"
+    # Uses the 00 UTC run, read by name (mepslatest keeps each run for about a day), so a late start is fine:
+    # GitHub often starts scheduled jobs hours after the set time. Several attempts in case thredds is down.
+    # An attempt that finds the day already done, or the run not yet on thredds, stops without changing anything.
+    - cron: "17 4 * * *"
+    - cron: "17 7 * * *"
+    - cron: "17 10 * * *"
+    - cron: "17 14 * * *"
   workflow_dispatch:
     inputs:
       date:

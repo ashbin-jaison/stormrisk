@@ -48,6 +48,9 @@ CALIB = HERE / "calibration.json"
 THREDDS = "https://thredds.met.no/thredds/dodsC"
 # The newest lagged ensemble (members of the last six hourly cycles). Used for today's run.
 LATEST = "{base}/mepslatest/meps_lagged_6_h_latest_2_5km_latest.nc"
+# The same folder keeps each hourly lagged run under its own name for about a day, so a given run can be read even
+# when the job starts late (GitHub's scheduled jobs often start hours after the set time).
+DATED = "{base}/mepslatest/meps_lagged_6_h_latest_2_5km_{y}{m}{d}T{h:02d}Z.nc"
 # For a given past day, tried in order (file names in the archive not yet verified).
 CANDIDATES = [
     "{base}/meps25epsarchive/{y}/{m}/{d}/meps_lagged_6_h_subset_2_5km_{y}{m}{d}T00Z.nc",
@@ -73,6 +76,8 @@ def open_run(day, url=None):
         urls = [c.format(base=THREDDS, y=f"{day:%Y}", m=f"{day:%m}", d=f"{day:%d}") for c in CANDIDATES]
         if day == dt.datetime.now(dt.timezone.utc).date():
             urls.insert(0, LATEST.format(base=THREDDS))
+        if RUN_HOUR is not None:  # the named run first, whatever time it is now
+            urls.insert(0, DATED.format(base=THREDDS, y=f"{day:%Y}", m=f"{day:%m}", d=f"{day:%d}", h=int(RUN_HOUR)))
     errors = []
     for u in urls:
         for attempt in range(3):

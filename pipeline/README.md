@@ -60,7 +60,7 @@ python pipeline/meps_daily.py --dry-run
 
 **4. Daily schedule.**
 - Set up in `ashbin-jaison/stormrisk`: `.github/workflows/daily-warnings.yml` (a copy of `daily-warnings.yml`) and `pipeline/` with `meps_daily.py`, `calibration.json`, `weights.npz`, `requirements.txt` and this README.
-- It tries at 04:30, 06:00 and 07:30 UTC. The first attempt that finds the 00 UTC run publishes `data/live/` and commits; the others find the day done and stop.
+- It is scheduled at 04:17, 07:17, 10:17 and 14:17 UTC (minutes past the hour, when GitHub is less busy). GitHub often starts scheduled jobs hours late, so the script reads the 00 UTC run by name (`mepslatest/meps_lagged_6_h_latest_2_5km_<YYYYMMDD>T00Z.nc`, kept for about a day) rather than the newest file. The first attempt that finds it publishes `data/live/` and commits; the others find the day done and stop.
 - Run it by hand from the repository's Actions tab ("Run workflow"), or with `gh workflow run daily-warnings.yml -R ashbin-jaison/stormrisk`.
 - When all three attempts fail (thredds down), GitHub emails the repository owner, and the Forecast page keeps the previous day with a "not updated today" note.
 - Redeploying the site must keep `.github/`, `pipeline/` and `data/live/` in that repository; see the main README.

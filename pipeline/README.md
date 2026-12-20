@@ -74,3 +74,15 @@ python pipeline/meps_daily.py --dry-run
 - **Not yet in the app.** The website does not show the live files yet. They use the same shape as the Paper III storm forecasts, so the Warnings page can show them as an extra "Today" event. Its ensemble rule must use "more than half" rather than "more than 5".
 
 **Credits.** Weather data: MET Norway, MEPS, CC BY 4.0. Thresholds: Jaison et al. (2025), Meteorological Applications 32(4), e70087.
+
+## Comparison with MET's warnings (`metalerts.py`)
+
+After the forecast, the job runs `metalerts.py`. For each finished forecast day it reads MET's issued warnings
+from MetAlerts 2.0 (`api.met.no/weatherapi/metalerts/2.0/all.json`, about 30 days back), keeps land wind warnings
+(event `wind`), and counts a warning for a municipality when at least half of its population lies inside the warning
+area. The population points are `kommune_points.npz`: the longitude and latitude of the weighted MEPS cells in
+`weights.npz` (rebuild it with the weights if the grid changes). It writes `pipeline/met/<day>.json` and
+`pipeline/met/verification.json`, which pairs MET's levels with StormRisk's (lead 1 and lead 2, both rules) for each day.
+These are kept in the repository for later evaluation and are not shown on the website.
+Every message counts, updates included, so a warning that was later lowered counts at its highest level.
+MetAlerts data: MET Norway, CC BY 4.0.

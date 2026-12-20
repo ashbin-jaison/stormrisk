@@ -49,11 +49,19 @@ jobs:
           STORMRISK_RUN_HOUR: ${{ github.event.inputs.any_run == 'true' && 'any' || '0' }}  # the 00 UTC run, as in Paper III
           STORMRISK_WORKERS: "4"        # parallel downloads; more draws "429 Too Many Requests" from thredds
         run: python pipeline/meps_daily.py ${{ github.event.inputs.date && format('--date {0}', github.event.inputs.date) || '' }}
+      - name: Compare with MET's issued wind warnings
+        if: ${{ !cancelled() }}   # also when the MEPS step failed: earlier days can still be compared
+        env:
+          STORMRISK_LIVE: data/live     # forecasts to compare
+          STORMRISK_MET: pipeline/met   # kept in the repository only, not shown on the site
+          STORMRISK_UA: "stormrisk-forecast/1.0 (+https://github.com/ashbin-jaison/stormrisk)"  # api.met.no asks clients to identify themselves
+        run: python pipeline/metalerts.py
       - name: Commit the new day
+        if: ${{ !cancelled() }}
         run: |
           git config user.name "stormrisk-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/live pipeline/archive 2>/dev/null || true
+          git add data/live pipeline/archive pipeline/met 2>/dev/null || true
           if git diff --cached --quiet; then echo "nothing new"; exit 0; fi
           git commit -m "Daily MEPS warnings $(date -u +%F)"
           for i in 1 2 3; do git pull --rebase -q && git push && exit 0; sleep 10; done
